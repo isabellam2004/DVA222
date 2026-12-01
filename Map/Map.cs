@@ -17,13 +17,39 @@ namespace Map
 
         // TODO! Don't forget the exceptions!
 
-        public int this[string key] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public int this[string key]
+        {
+            get
+            {
+                if (key == null)
+                    throw new ArgumentNullException("Key is null.");
 
-        public ICollection<string> Keys => throw new NotImplementedException();
+                for (int i = 0; i < map.Count; i++)
+                    if (map[i].Key == key)
+                        return map[i].Value;
 
-        public ICollection<int> Values => throw new NotImplementedException();
+                throw new KeyNotFoundException("Key not found.");
+            }
 
-        public int Count => throw new NotImplementedException();
+            set
+            {
+                if (IsReadOnly)
+                    throw new NotSupportedException("Dictionary is read-only.");
+
+                for (int i = 0; i < map.Count; i++)
+                    if (map[i].Key == key)
+                    {
+                        KeyValuePair<string, int> tmpItem = new KeyValuePair<string, int>(key, value);
+                        map[i] = tmpItem;
+                    }
+            }
+        }
+
+        public ICollection<string> Keys => map.Select(pair => pair.Key).ToList();
+
+        public ICollection<int> Values => map.Select(pair => pair.Value).ToList();
+
+        public int Count => map.Count;
 
         public bool IsReadOnly => readOnly;
 
@@ -35,7 +61,7 @@ namespace Map
             if (IsReadOnly)
                 throw new NotSupportedException("Dictionary is read-only.");
 
-            for (int i = 0; i < map.Count; i++)
+            for (int i = 0; i < Count; i++)
                 if (map[i].Key == key)
                     throw new ArgumentException("Key already exists.");
 
