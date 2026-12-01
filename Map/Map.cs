@@ -3,34 +3,34 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Map
 {
-    class Map : IDictionary<string, object>
+    class Map<T1, T2> : IDictionary<string, int>
     {
         // The collection/dictionary
 
         public Map()
         {
-            // Initiate the dictionary
+
         }
 
         // TODO! Don't forget the exceptions!
 
-        public object this[string key] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public int this[string key] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public ICollection<string> Keys => throw new NotImplementedException();
 
-        public ICollection<object> Values => throw new NotImplementedException();
+        public ICollection<int> Values => throw new NotImplementedException();
 
         public int Count => throw new NotImplementedException();
 
         public bool IsReadOnly => throw new NotImplementedException();
 
-        public void Add(string key, object value)
+        public void Add(string key, int value)
         {
-            // Takes a key and an object and adds into the dictonary
+            // Takes a key and an int and adds into the dictonary
             throw new NotImplementedException();
         }
 
-        public void Add(KeyValuePair<string, object> item)
+        public void Add(KeyValuePair<string, int> item)
         {
             // Adds a key-value pair to the collection
             throw new NotImplementedException();
@@ -42,7 +42,7 @@ namespace Map
             throw new NotImplementedException();
         }
 
-        public bool Contains(KeyValuePair<string, object> item)
+        public bool Contains(KeyValuePair<string, int> item)
         {
             // Determines wether the collection contains the item
             throw new NotImplementedException();
@@ -54,7 +54,7 @@ namespace Map
             throw new NotImplementedException();
         }
 
-        public void CopyTo(KeyValuePair<string, object>[] array, int arrayIndex)
+        public void CopyTo(KeyValuePair<string, int>[] array, int arrayIndex)
         {
             // Copies the items of the collection into an array, starting from index
             throw new NotImplementedException();
@@ -66,19 +66,19 @@ namespace Map
             throw new NotImplementedException();
         }
 
-        public bool Remove(KeyValuePair<string, object> item)
+        public bool Remove(KeyValuePair<string, int> item)
         {
             // Removes the item from the collection
             throw new NotImplementedException();
         }
 
-        public bool TryGetValue(string key, [MaybeNullWhen(false)] out object value)
+        public bool TryGetValue(string key, [MaybeNullWhen(false)] out int value)
         {
             // Gets the value associated with the specified key
             throw new NotImplementedException();
         }
 
-        public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
+        public IEnumerator<KeyValuePair<string, int>> GetEnumerator()
         {
             // Returns an enumerator that iterates through a collection
             throw new NotImplementedException();
