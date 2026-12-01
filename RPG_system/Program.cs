@@ -16,7 +16,7 @@
             list.Add(c3);
             list.Add(c4);
 
-            Tournament t = new Tournament(5, list);
+            Tournament t = new Tournament(3, list);
 
             t.startTournament();  
         }
