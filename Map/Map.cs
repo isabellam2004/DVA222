@@ -78,7 +78,15 @@ namespace Map
 
         public void Clear()
         {
-            // Removes all items from the collection
+            if (IsReadOnly)
+                throw new NotSupportedException("Dictionary is read-only.");
+
+            map.Clear();
+        }
+
+        public bool Remove(string key)
+        {
+            // Removes the item with the specified key from the dictionary
             throw new NotImplementedException();
         }
 
@@ -97,12 +105,6 @@ namespace Map
         public void CopyTo(KeyValuePair<string, int>[] array, int arrayIndex)
         {
             // Copies the items of the collection into an array, starting from index
-            throw new NotImplementedException();
-        }
-
-        public bool Remove(string key)
-        {
-            // Removes the item with the specified key from the dictionary
             throw new NotImplementedException();
         }
 
