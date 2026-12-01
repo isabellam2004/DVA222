@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Map
 {
@@ -11,64 +12,76 @@ namespace Map
             // Initiate the dictionary
         }
 
-        public object this[string key] { get; set; } 
-        public ICollection<string> Keys { get; }
-        public ICollection<object> Values { get; }
-        public int Count { get; }
-        public bool IsReadOnly { get; }
+        // TODO! Don't forget the exceptions!
 
-        // TODO! Implement the required exceptions for each method
+        public object this[string key] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public ICollection<string> Keys => throw new NotImplementedException();
+
+        public ICollection<object> Values => throw new NotImplementedException();
+
+        public int Count => throw new NotImplementedException();
+
+        public bool IsReadOnly => throw new NotImplementedException();
+
         public void Add(string key, object value)
         {
-            // Takes a key and an object and adds into the dictonary/map
+            // Takes a key and an object and adds into the dictonary
+            throw new NotImplementedException();
         }
 
         public void Add(KeyValuePair<string, object> item)
         {
-            // Adds a key-value pair to the map
+            // Adds a key-value pair to the collection
+            throw new NotImplementedException();
+        }
+
+        public void Clear()
+        {
+            // Removes all items from the collection
+            throw new NotImplementedException();
+        }
+
+        public bool Contains(KeyValuePair<string, object> item)
+        {
+            // Determines wether the collection contains the item
+            throw new NotImplementedException();
         }
 
         public bool ContainsKey(string key)
         {
             // Checks if the dictonary contains an item with the specified key
+            throw new NotImplementedException();
         }
 
-        public bool Contains(KeyValuePair<string, object> item)
+        public void CopyTo(KeyValuePair<string, object>[] array, int arrayIndex)
         {
-            // Determines wether the key-value pair exists
+            // Copies the items of the collection into an array, starting from index
+            throw new NotImplementedException();
         }
 
         public bool Remove(string key)
         {
-            // Removes the item with the specified key
-            // Returns true if it was successfully removed, otherwise false
+            // Removes the item with the specified key from the dictionary
+            throw new NotImplementedException();
         }
 
         public bool Remove(KeyValuePair<string, object> item)
         {
-            // Removes the key-value item
-            // Returns true if it was successfully removed, otherwise false
+            // Removes the item from the collection
+            throw new NotImplementedException();
         }
 
-        public bool TryGetValue(string key, out object value)
+        public bool TryGetValue(string key, [MaybeNullWhen(false)] out object value)
         {
             // Gets the value associated with the specified key
-            // True if the item exists, otherwise false
-        }
-
-        public void Clear()
-        {
-            // Removes all items (key-value pairs)
-        }
-
-        public void CopyTo(KeyValuePair<string, object>[], int index)
-        {
-            // Copies the key-value pair collection into an array, starting from index
+            throw new NotImplementedException();
         }
 
         public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
         {
             // Returns an enumerator that iterates through a collection
+            throw new NotImplementedException();
         }
 
         IEnumerator IEnumerable.GetEnumerator()
