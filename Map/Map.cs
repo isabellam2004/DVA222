@@ -5,28 +5,67 @@ namespace Map
 {
     class Map<Key, Value> : IDictionary<string, int>
     {
-        // The collection/dictionary
-        bool readOnly;
-        List<KeyValuePair<string, int>> map;
+        bool readOnly;  // Variable, telling if the map is allowed to be changed or not
+        List<KeyValuePair<string, int>> dictionary;    // The dictionary
 
         public Map()
         {
             readOnly = false;
-            map = new List<KeyValuePair<string, int>>();
+            dictionary = new List<KeyValuePair<string, int>>();
         }
 
         // TODO! Don't forget the exceptions!
 
-        public int this[string key] { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        // -------------------- PROPERTIES -------------------- //
 
-        public ICollection<string> Keys => throw new NotImplementedException();
+        // Gets or sets the element with the specified key:
+        public int this[string key]
+        {
+            // Returns the value for the specified key:
+            get
+            {
+                if (key == null)
+                    throw new ArgumentNullException("Key is null.");
 
-        public ICollection<int> Values => throw new NotImplementedException();
+                for (int i = 0; i < dictionary.Count; i++)
+                    if (dictionary[i].Key == key)
+                        return dictionary[i].Value;
 
-        public int Count => throw new NotImplementedException();
+                throw new KeyNotFoundException("Key not found.");
+            }
+
+            // Sets the value for the specified key:
+            set
+            {
+                if (IsReadOnly)
+                    throw new NotSupportedException("Dictionary is read-only.");
+
+                // If key already exists, the value is updated
+                for (int i = 0; i < dictionary.Count; i++)
+                    if (dictionary[i].Key == key)
+                    {
+                        KeyValuePair<string, int> tmpItem = new KeyValuePair<string, int>(key, value);
+                        dictionary[i] = tmpItem;
+                        return;
+                    }
+
+                // Else the new KeyValuePair is added to the dictionary
+                dictionary.Add(new KeyValuePair<string, int>(key, value));
+            }
+        }
+
+        // List with all the keys:
+        public ICollection<string> Keys => dictionary.Select(pair => pair.Key).ToList();
+
+        // List with all the values:
+        public ICollection<int> Values => dictionary.Select(pair => pair.Value).ToList();
+
+        // Number of pairs in the dictionary:
+        public int Count => dictionary.Count;
 
         public bool IsReadOnly => readOnly;
 
+        // -------------------- METHODS --------------------
         public void Add(string key, int value)
         {
             if(key == null)
@@ -35,25 +74,46 @@ namespace Map
             if (IsReadOnly)
                 throw new NotSupportedException("Dictionary is read-only.");
 
-            for (int i = 0; i < map.Count; i++)
-                if (map[i].Key == key)
+            for (int i = 0; i < Count; i++)
+                if (dictionary[i].Key == key)
                     throw new ArgumentException("Key already exists.");
 
-            map.Add(new KeyValuePair<string, int>(key, value));
+            dictionary.Add(new KeyValuePair<string, int>(key, value));
         }
 
         public void Add(KeyValuePair<string, int> item)
         {
-            if (IsReadOnly)
-                throw new NotSupportedException("Dictionary is read-only.");
-
-            map.Add(item);
+            Add(item.Key, item.Value);  // Uses the Add method above instead of implementing the same thing
         }
 
         public void Clear()
         {
-            // Removes all items from the collection
-            throw new NotImplementedException();
+            if (IsReadOnly)
+                throw new NotSupportedException("Dictionary is read-only.");
+
+            dictionary.Clear();
+        }
+
+        public bool Remove(string key)
+        {
+            if (key == null)
+                throw new ArgumentNullException("Key is null.");
+            if (IsReadOnly)
+                throw new NotSupportedException("Dictionary is read-only.");
+
+            for (int i = 0; i < Count; i++)
+                if (dictionary[i].Key == key)
+                {
+                    dictionary.Remove(dictionary[i]);
+                    return true;
+                }
+
+            return false;
+        }
+
+        public bool Remove(KeyValuePair<string, int> item)
+        {
+            return Remove(item.Key);    // Uses the Remove above instead of implementing the same thing
         }
 
         public bool Contains(KeyValuePair<string, int> item)
@@ -71,18 +131,6 @@ namespace Map
         public void CopyTo(KeyValuePair<string, int>[] array, int arrayIndex)
         {
             // Copies the items of the collection into an array, starting from index
-            throw new NotImplementedException();
-        }
-
-        public bool Remove(string key)
-        {
-            // Removes the item with the specified key from the dictionary
-            throw new NotImplementedException();
-        }
-
-        public bool Remove(KeyValuePair<string, int> item)
-        {
-            // Removes the item from the collection
             throw new NotImplementedException();
         }
 
