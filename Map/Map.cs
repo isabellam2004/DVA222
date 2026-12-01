@@ -3,13 +3,14 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Map
 {
-    class Map<T1, T2> : IDictionary<string, int>
+    class Map<TKey, TValue> : IDictionary<string, int>
     {
         // The collection/dictionary
+        Hashtable map;
 
         public Map()
         {
-
+            map = new Hashtable();
         }
 
         // TODO! Don't forget the exceptions!
