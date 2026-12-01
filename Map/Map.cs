@@ -70,10 +70,7 @@ namespace Map
 
         public void Add(KeyValuePair<string, int> item)
         {
-            if (IsReadOnly)
-                throw new NotSupportedException("Dictionary is read-only.");
-
-            map.Add(item);
+            Add(item.Key, item.Value);
         }
 
         public void Clear()
@@ -101,6 +98,11 @@ namespace Map
             return false;
         }
 
+        public bool Remove(KeyValuePair<string, int> item)
+        {
+            return Remove(item.Key);
+        }
+
         public bool Contains(KeyValuePair<string, int> item)
         {
             // Determines wether the collection contains the item
@@ -116,12 +118,6 @@ namespace Map
         public void CopyTo(KeyValuePair<string, int>[] array, int arrayIndex)
         {
             // Copies the items of the collection into an array, starting from index
-            throw new NotImplementedException();
-        }
-
-        public bool Remove(KeyValuePair<string, int> item)
-        {
-            // Removes the item from the collection
             throw new NotImplementedException();
         }
 
