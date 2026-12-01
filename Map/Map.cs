@@ -3,14 +3,16 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Map
 {
-    class Map<TKey, TValue> : IDictionary<string, int>
+    class Map<Key, Value> : IDictionary<string, int>
     {
         // The collection/dictionary
-        Hashtable map;
+        bool readOnly;
+        List<KeyValuePair<string, int>> map;
 
         public Map()
         {
-            map = new Hashtable();
+            readOnly = false;
+            map = new List<KeyValuePair<string, int>>();
         }
 
         // TODO! Don't forget the exceptions!
@@ -23,18 +25,29 @@ namespace Map
 
         public int Count => throw new NotImplementedException();
 
-        public bool IsReadOnly => throw new NotImplementedException();
+        public bool IsReadOnly => readOnly;
 
         public void Add(string key, int value)
         {
-            // Takes a key and an int and adds into the dictonary
-            throw new NotImplementedException();
+            if(key == null)
+                throw new ArgumentNullException("Key is null.");
+
+            if (IsReadOnly)
+                throw new NotSupportedException("Dictionary is read-only.");
+
+            for (int i = 0; i < map.Count; i++)
+                if (map[i].Key == key)
+                    throw new ArgumentException("Key already exists.");
+
+            map.Add(new KeyValuePair<string, int>(key, value));
         }
 
         public void Add(KeyValuePair<string, int> item)
         {
-            // Adds a key-value pair to the collection
-            throw new NotImplementedException();
+            if (IsReadOnly)
+                throw new NotSupportedException("Dictionary is read-only.");
+
+            map.Add(item);
         }
 
         public void Clear()
