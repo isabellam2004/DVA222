@@ -86,8 +86,19 @@ namespace Map
 
         public bool Remove(string key)
         {
-            // Removes the item with the specified key from the dictionary
-            throw new NotImplementedException();
+            if (key == null)
+                throw new ArgumentNullException("Key is null.");
+            if (IsReadOnly)
+                throw new NotSupportedException("Dictionary is read-only.");
+
+            for (int i = 0; i < Count; i++)
+                if (map[i].Key == key)
+                {
+                    map.Remove(map[i]);
+                    return true;
+                }
+
+            return false;
         }
 
         public bool Contains(KeyValuePair<string, int> item)
