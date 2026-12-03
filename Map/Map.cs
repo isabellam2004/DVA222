@@ -119,31 +119,62 @@ namespace Map
         public bool Contains(KeyValuePair<string, int> item)
         {
             // Determines wether the collection contains the item
-            throw new NotImplementedException();
+            if(item.Key == null || item.Value == null)
+                throw new ArgumentNullException("Key or value is null.");
+            for(int i = 0; i < Count; i++)
+                if (dictionary[i].Key == item.Key && dictionary[i].Value == item.Value)
+                    return true;
+            return false;
         }
 
         public bool ContainsKey(string key)
         {
             // Checks if the dictonary contains an item with the specified key
-            throw new NotImplementedException();
+            if(key == null)
+                throw new ArgumentNullException("Key is null.");
+            for (int i = 0; i < Count; i++)
+                if (dictionary[i].Key == key)
+                    return true;
+            return false;
         }
 
         public void CopyTo(KeyValuePair<string, int>[] array, int arrayIndex)
         {
-            // Copies the items of the collection into an array, starting from index
-            throw new NotImplementedException();
+            // Copies the items of the collection into an array, starting from index, with a few exceptions
+            if(array == null)
+                throw new ArgumentNullException("Array is null.");
+            if(arrayIndex < 0 || arrayIndex > array.Length)
+                throw new ArgumentOutOfRangeException("Array index is out of range.");
+            if (array.Length - arrayIndex < Count)
+                throw new ArgumentException("Array is too small.");
+
+            for(int i = 0; i < Count; i++)
+                array[arrayIndex + i] = dictionary[i];
         }
 
         public bool TryGetValue(string key, [MaybeNullWhen(false)] out int value)
         {
             // Gets the value associated with the specified key
-            throw new NotImplementedException();
+            if(key == null)
+                throw new ArgumentNullException("Key is null.");
+            
+            for(int i = 0; i < Count; i++)
+                if (dictionary[i].Key == key)
+                {
+                    value = dictionary[i].Value;
+                    return true;
+                }
+            
+            value = default;    // If the key isnt found, the value is set to default
+            return false;
         }
 
         public IEnumerator<KeyValuePair<string, int>> GetEnumerator()
         {
             // Returns an enumerator that iterates through a collection
-            throw new NotImplementedException();
+
+            for (int i = 0; i < Count; i++)
+                yield return dictionary[i];
         }
 
         IEnumerator IEnumerable.GetEnumerator()
