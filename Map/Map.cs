@@ -172,7 +172,9 @@ namespace Map
         public IEnumerator<KeyValuePair<string, int>> GetEnumerator()
         {
             // Returns an enumerator that iterates through a collection
-            throw new NotImplementedException();
+
+            for (int i = 0; i < Count; i++)
+                yield return dictionary[i];
         }
 
         IEnumerator IEnumerable.GetEnumerator()
