@@ -155,7 +155,18 @@ namespace Map
         public bool TryGetValue(string key, [MaybeNullWhen(false)] out int value)
         {
             // Gets the value associated with the specified key
-            throw new NotImplementedException();
+            if(key == null)
+                throw new ArgumentNullException("Key is null.");
+            
+            for(int i = 0; i < Count; i++)
+                if (dictionary[i].Key == key)
+                {
+                    value = dictionary[i].Value;
+                    return true;
+                }
+            
+            value = default;    // If the key isnt found, the value is set to default
+            return false;
         }
 
         public IEnumerator<KeyValuePair<string, int>> GetEnumerator()
