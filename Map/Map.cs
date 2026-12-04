@@ -37,6 +37,8 @@ namespace Map
             // Sets the value for the specified key:
             set
             {
+                if(key == null)
+                    throw new ArgumentNullException("Key is null.");   // Throws an exception if the key is null
                 if (IsReadOnly)
                     throw new NotSupportedException("Dictionary is read-only.");
 
@@ -94,7 +96,7 @@ namespace Map
             dictionary.Clear();
         }
 
-        public bool Remove(string key)
+        public bool Remove(string key)      // Removes the item by key, regardless of the value
         {
             if (key == null)
                 throw new ArgumentNullException("Key is null.");
@@ -111,9 +113,12 @@ namespace Map
             return false;
         }
 
-        public bool Remove(KeyValuePair<string, int> item)
+        public bool Remove(KeyValuePair<string, int> item)          //  Removes the item by key and value 
         {
-            return Remove(item.Key);    // Uses the Remove above instead of implementing the same thing
+            if (Contains(item))     // Checks if the item is in the collection, and if it is, removes it
+                return Remove(item.Key);
+            else
+                return false;
         }
 
         public bool Contains(KeyValuePair<string, int> item)
