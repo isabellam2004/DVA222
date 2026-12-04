@@ -151,10 +151,10 @@ namespace Map
 
 			// Final message
 			Console.WriteLine("If no mismatches are reported, the test is passed!");
-		}
+        }
 
-		// for methods that return a result a.k.a. Func
-		static void Verify<TResult>(string op, Func<IDictionary<string, int>, TResult> func)
+        // for methods that return a result a.k.a. Func
+        static void Verify<TResult>(string op, Func<IDictionary<string, int>, TResult> func)
 		{
 			TResult dRes = default;
 			TResult mRes = default;
