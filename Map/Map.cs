@@ -28,7 +28,7 @@ namespace Map
                     throw new ArgumentNullException("Key is null.");
 
                 for (int i = 0; i < dictionary.Count; i++)
-                    if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, key))      // Generic equality comparer to check if the key is equal to the key in the dictionary
+                    if (Equals(dictionary[i].Key, key))      // Generic equality comparer to check if the key is equal to the key in the dictionary
                         return dictionary[i].Value;
 
                 throw new KeyNotFoundException("Key not found.");
@@ -44,7 +44,7 @@ namespace Map
 
                 // If key already exists, the value is updated
                 for (int i = 0; i < dictionary.Count; i++)
-                    if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, key))
+                    if (Equals(dictionary[i].Key, key))
                     {
                         KeyValuePair<TKey, TValue> tmpItem = new KeyValuePair<TKey, TValue>(key, value);
                         dictionary[i] = tmpItem;
@@ -77,7 +77,7 @@ namespace Map
                 throw new NotSupportedException("Dictionary is read-only.");
 
             for (int i = 0; i < Count; i++)
-                if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, key)) 
+                if (Equals(dictionary[i].Key, key)) 
                     throw new ArgumentException("Key already exists.");
 
             dictionary.Add(new KeyValuePair<TKey, TValue>(key, value));
@@ -104,7 +104,7 @@ namespace Map
                 throw new NotSupportedException("Dictionary is read-only.");
 
             for (int i = 0; i < Count; i++)
-                if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, key))
+                if (Equals(dictionary[i].Key, key))
                 {
                     dictionary.Remove(dictionary[i]);
                     return true;
@@ -127,7 +127,7 @@ namespace Map
             if(item.Key == null)
                 throw new ArgumentNullException("Key is null.");
             for(int i = 0; i < Count; i++)
-                if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, item.Key) && EqualityComparer<TValue>.Default.Equals(dictionary[i].Value, item.Value))
+                if (Equals(dictionary[i].Key, item.Key) && Equals(dictionary[i].Value, item.Value))
                     return true;
             return false;
         }
@@ -138,7 +138,7 @@ namespace Map
             if(key == null)
                 throw new ArgumentNullException("Key is null.");
             for (int i = 0; i < Count; i++)
-                if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, key))
+                if (Equals(dictionary[i].Key, key))
                     return true;
             return false;
         }
@@ -164,7 +164,7 @@ namespace Map
                 throw new ArgumentNullException("Key is null.");
             
             for(int i = 0; i < Count; i++)
-                if (EqualityComparer<TKey>.Default.Equals(dictionary[i].Key, key))
+                if (Equals(dictionary[i].Key, key))
                 {
                     value = dictionary[i].Value;
                     return true;
