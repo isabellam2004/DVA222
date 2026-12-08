@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RPG_system", "RPG_system\RP
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Map", "Map\Map.csproj", "{9099ED32-E46B-4A45-8FA0-184A9B4341E1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SlidingPuzzleGame", "SlidingPuzzleGame\SlidingPuzzleGame.csproj", "{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{9099ED32-E46B-4A45-8FA0-184A9B4341E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9099ED32-E46B-4A45-8FA0-184A9B4341E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9099ED32-E46B-4A45-8FA0-184A9B4341E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
