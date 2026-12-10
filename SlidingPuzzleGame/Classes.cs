@@ -148,7 +148,7 @@
     {
         public InputHandling() { }
 
-        public bool UserInput(out Direction direction)
+        public bool? UserInput(out Direction direction)
         {
             ConsoleKeyInfo key = Console.ReadKey(true);  // read key without showing it
             switch (key.Key)
@@ -170,7 +170,7 @@
                     return false;
                 default:
                     direction = Direction.Left;
-                    return false;
+                    return null;
             }
         }
     }

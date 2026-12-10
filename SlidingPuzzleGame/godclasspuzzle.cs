@@ -48,14 +48,21 @@ namespace SlidingPuzzleGame
             DisplayBoard();
             Console.Write("Move the empty cell with the arrow-keys ");
 
+            Direction direction;
+
             while (state == GameState.Playing)
             {
                 if (Console.KeyAvailable)
                 {
-                    if (inputHandler.UserInput(out Direction direction))
-                        Slide(direction);
-                    else
-                        state = GameState.Exit;
+                    bool? input = inputHandler.UserInput(out direction);
+
+                    if (input != null)  // If the value isn't null (the user input is left, right, up, down or escape)
+                    {
+                        if ((bool)input) // If the value is true (the user input is not escape)
+                            Slide(direction);
+                        else
+                            state = GameState.Exit;
+                    }
 
                     Console.Clear();
                     Console.WriteLine(Goal + "\n");
@@ -66,6 +73,7 @@ namespace SlidingPuzzleGame
                         Console.Write("Move the empty cell with the arrow-keys ");
                 }
             }
+
             // Game over messages
             if (state == GameState.Win)
                 Console.WriteLine("Congrats!");

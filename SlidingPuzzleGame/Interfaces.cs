@@ -31,6 +31,6 @@
 
     interface IInputHandling
     {
-        bool UserInput(out Direction direction);
+        bool? UserInput(out Direction direction);
     }
 }
