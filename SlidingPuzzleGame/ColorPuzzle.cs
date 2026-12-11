@@ -33,9 +33,10 @@
                 Goal);
         }
 
-        public void Play()
+        void Play()
         {
             game.Play(SlidingPuzzle<ConsoleColor>.DifficultyLevel.Normal);
         }
+
     }
 }
