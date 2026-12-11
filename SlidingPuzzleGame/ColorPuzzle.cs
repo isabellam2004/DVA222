@@ -7,7 +7,7 @@
         readonly string Goal = "Slide the colored tiles until they appear in the correct order with the empty space in the final position.";
         readonly SlidingPuzzle<ConsoleColor> game;
 
-        ConsoleColor colors[] =         // Array of colors for the tiles
+        ConsoleColor[] colors =         // Array of colors for the tiles
         {
             ConsoleColor.Red,
             ConsoleColor.Green,
@@ -28,12 +28,14 @@
                 new Playground<ConsoleColor>(tiles),
                 new Shuffler<ConsoleColor>(),
                 new ColorWinCondition(),
-                //new ColorRenderer(),
+                new ColorRenderer(),
                 new InputHandling(),
                 Goal);
         }
 
-        
-        
+        public void Play()
+        {
+            game.Play(SlidingPuzzle<ConsoleColor>.DifficultyLevel.Normal);
+        }
     }
 }
