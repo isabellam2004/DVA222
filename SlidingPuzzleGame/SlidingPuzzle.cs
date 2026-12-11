@@ -3,20 +3,21 @@ namespace SlidingPuzzleGame
     // The god-class implementation of the Sliding Puzzle game
     class SlidingPuzzle<T>
     {
-        const string Goal = "Slide the numbered tiles until they appear in ascending order with the empty space in the final position.";
         IPlayground<T> board;
         IShuffler<T> shuffler;
         IWinCondition<T> winCondition;
         IRenderer<T> renderer;
         IInputHandling inputHandler;
+        readonly string Goal;
 
-        public SlidingPuzzle(IPlayground<T> board, IShuffler<T> shuffler, IWinCondition<T> winCondition, IRenderer<T> renderer, IInputHandling inputHandler)
+        public SlidingPuzzle(IPlayground<T> board, IShuffler<T> shuffler, IWinCondition<T> winCondition, IRenderer<T> renderer, IInputHandling inputHandler, string goal)
         {
             this.board = board;
             this.shuffler = shuffler;
             this.winCondition = winCondition;
             this.renderer = renderer;
             this.inputHandler = inputHandler;
+            Goal = goal;
         }
 
         // Difficulty levels affect the number of shuffle moves

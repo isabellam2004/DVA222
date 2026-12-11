@@ -3,8 +3,9 @@
 	public class ClassicPuzzle
 	{
 		SlidingPuzzle<int> game;
+        readonly string Goal = "Slide the numbered tiles until they appear in ascending order with the empty space in the final position.";
 
-		public ClassicPuzzle(int size)
+        public ClassicPuzzle(int size)
 		{
             ITile<int>[,] tiles = new ITile<int>[size, size];
 
@@ -18,7 +19,8 @@
                 new Shuffler<int>(), 
                 new ClassicWinCondition(), 
                 new ClassicRenderer(), 
-                new InputHandling());
+                new InputHandling(), 
+                Goal);
 
         }
 

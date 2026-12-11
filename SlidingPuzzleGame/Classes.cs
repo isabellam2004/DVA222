@@ -29,13 +29,13 @@
         public int EmptyRow
         {
             get { return emptyRow; }
-            set { emptyRow = value; }
+            private set { emptyRow = value; }
         }
 
         public int EmptyCol
         {
             get { return emptyCol; }
-            set { emptyCol = value; }
+            private set { emptyCol = value; }
         }
 
         public int Size { get { return size; } }
@@ -109,6 +109,19 @@
                 for (int j = 0; j < board.Size; ++j)
                     if (board.GetTile(i, j).Value != i * board.Size + j + 1) return false;
             return true;
+        }
+    }
+
+    class ColorWinCondition : IWinCondition<ConsoleColor>      // Handles checking if the board is in the winning configuration for color tiles
+    {
+        public ColorWinCondition() { }
+        public bool Won(IPlayground<ConsoleColor> board)
+        {
+            // empty tile must be in bottom-right
+            if (board.EmptyRow != board.Size - 1 || board.EmptyCol != board.Size - 1)
+                return false;
+
+            // all tiles must be in the correct color order
         }
     }
 
