@@ -1,36 +1,41 @@
 ﻿namespace SlidingPuzzleGame
 {
-    interface IPlayground
+    interface IPlayground<T>
     {
-        int[,] Tiles { get; }
         int EmptyRow {  get; }
         int EmptyCol {  get; }
         int Size {  get; }
         int TileWidth {  get; }
         string EmptyTile {  get; }
         // Return a tile in the playgorund
-        int GetTile(int row, int column);
+        ITile<T> GetTile(int row, int column);
         // Try a direction
         bool TryDirection(Direction direction);
     }
 
-    interface IShuffler
+    interface IShuffler<T>
     {
-        void shuffel(IPlayground playground, int moves);
+        void shuffle(IPlayground<T> playground, int moves);
     }
 
-    interface IWinCondition
+    interface IWinCondition<T>
     {
-        bool Won(IPlayground playground);
+        bool Won(IPlayground<T> playground);
     }
 
-    interface IRenderer
+    interface IRenderer<T>
     {
-        void Render(IPlayground playground);
+        void Render(IPlayground<T> playground);
     }
 
     interface IInputHandling
     {
         bool? UserInput(out Direction direction);
+    }
+
+    interface ITile<T>
+    {
+        T Value { get; }
+        string DisplayValue { get; }
     }
 }
