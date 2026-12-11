@@ -4,15 +4,15 @@
 
 	public class ColorPuzzle
 	{
-        readonly string Goal = "Slide the colored tiles until they appear in the correct order with the empty space in the final position.";
+        readonly string Goal = "Group tiles by color.";
         readonly SlidingPuzzle<ConsoleColor> game;
 
-        ConsoleColor colors[] =         // Array of colors for the tiles
+        ConsoleColor[] colors =
         {
             ConsoleColor.Red,
             ConsoleColor.Green,
             ConsoleColor.Blue,
-            ConsoleColor.Yellow,
+            ConsoleColor.Yellow
         };
 
         public ColorPuzzle(int size)
@@ -28,12 +28,12 @@
                 new Playground<ConsoleColor>(tiles),
                 new Shuffler<ConsoleColor>(),
                 new ColorWinCondition(),
-                //new ColorRenderer(),
+                new ColorRenderer(),
                 new InputHandling(),
                 Goal);
         }
 
-        void Play()
+        public void Play()
         {
             game.Play(SlidingPuzzle<ConsoleColor>.DifficultyLevel.Normal);
         }

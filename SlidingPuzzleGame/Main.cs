@@ -4,7 +4,10 @@
     {
         static void Main()
         {
-            ClassicPuzzle game = new ClassicPuzzle(3);
+            //ClassicPuzzle game = new ClassicPuzzle(3);
+            //game.Play();
+
+            ColorPuzzle game = new ColorPuzzle(4);
             game.Play();
         }
     }
