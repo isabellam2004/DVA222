@@ -10,7 +10,7 @@ namespace SlidingPuzzleGame
         IRenderer renderer;
         IInputHandling inputHandler;
 
-        public SlidingPuzzle(Playground board, Shuffler shuffler, WinCondition winCondition, Renderer renderer, InputHandling inputHandler)
+        public SlidingPuzzle(IPlayground board, IShuffler shuffler, IWinCondition winCondition, IRenderer renderer, IInputHandling inputHandler)
         {
             this.board = board;
             this.shuffler = shuffler;

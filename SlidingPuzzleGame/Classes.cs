@@ -3,36 +3,32 @@
     // Directions for sliding the empty space
     enum Direction { Left, Right, Up, Down }
 
-    class Playground : IPlayground
+    class Playground<T> : IPlayground<T>      // Represents the game board and handles tile movements
     {
-        int[,] tiles;               // 2D array representing the board tiles
+        ITile<T>[,] tiles;               // 2D array representing the board tiles
         int emptyRow;               // current row of the empty tile
         int emptyCol;               // current column of the empty tile
         readonly int size;          // board size (size x size)
         readonly int tileWidth;     // width needed to display the largest number nicely
         readonly string emptyTile;  // string representation of the empty space
 
-        public Playground(int size)
+        public Playground(ITile<T>[,] initialTiles)
         {
+            size = initialTiles.getLength(0);
             if (size < 2)
                 throw new ArgumentException("The board must be at least 2x2!");
 
-            this.size = size;
-            tiles = new int[size, size];
+            tiles = (ITile<T>[,])initialTiles.Clone();
+
             tileWidth = (int)Math.Ceiling(Math.Log10(size * size - 1)); // calculate width for display
             emptyTile = new string(' ', TileWidth + 2); // empty tile visual
+            
             EmptyCol = EmptyRow = size - 1; // empty tile starts at bottom-right
             
             // initialize tiles in the winning configuration (ascending order)
             for (int i = 0; i < size; ++i)
                 for (int j = 0; j < size; ++j)
                     tiles[i, j] = i * size + j + 1;
-        }
-
-        public int[,] Tiles
-        {
-            get { return tiles; }
-            set { tiles = value; }
         }
 
         public int EmptyRow
@@ -51,9 +47,9 @@
         public int TileWidth { get { return tileWidth; } }
         public string EmptyTile { get { return emptyTile; } }
 
-        public int GetTile(int row, int column)
+        public ITile<T> GetTile(int row, int column)
         {
-            return Tiles[row, column];
+            return tiles[row, column];
         }
 
         // Slide the empty space in the specified direction. Returns true if the move was successful
@@ -83,19 +79,19 @@
         }
 
         // Swap the values of two tiles on the board
-        public void Swap(int row1, int col1, int row2, int col2)
+        private void Swap(int row1, int col1, int row2, int col2)
         {
-            var tmp = Tiles[row1, col1];
-            Tiles[row1, col1] = Tiles[row2, col2];
-            Tiles[row2, col2] = tmp;
+            var tmp = tiles[row1, col1];
+            tiles[row1, col1] = tiles[row2, col2];
+            tiles  [row2, col2] = tmp;
         }
     }
 
-    class Shuffler : IShuffler
+    class Shuffler<T> : IShuffler<T>      // Handles shuffling the board by sliding the empty tile in random directions
     {
         public Shuffler() { }
 
-        public void shuffel(IPlayground board, int n)
+        public void shuffle(IPlayground<T> board, int n)
         {
             Random random = new Random();
             Direction[] directions = (Direction[])Enum.GetValues(typeof(Direction));
@@ -104,11 +100,11 @@
         }
     }
 
-    class WinCondition : IWinCondition
+    class ClassicWinCondition : IWinCondition<int>      // Handles checking if the board is in the winning configuration
     {
-        public WinCondition() { }
+        public ClassicWinCondition() { }
 
-        public bool Won(IPlayground board)
+        public bool Won(IPlayground<int> board)
         {
             // empty tile must be in bottom-right
             if (board.EmptyRow != board.Size - 1 || board.EmptyCol != board.Size - 1)
@@ -116,16 +112,16 @@
             // all tiles must be in ascending order
             for (int i = 0; i < board.Size; ++i)
                 for (int j = 0; j < board.Size; ++j)
-                    if (board.Tiles[i, j] != i * board.Size + j + 1) return false;
+                    if (board.GetTile(i, j).Value != i * board.Size + j + 1) return false;
             return true;
         }
     }
 
-    class Renderer : IRenderer
+    class ClassicRenderer<T> : IRenderer<T>
     {
-        public Renderer() { }
+        public ClassicRenderer() { }
 
-        public void Render(IPlayground board)
+        public void Render(IPlayground<int> board)
         {
             for (int i = 0; i < board.Size; ++i)
             {
@@ -135,7 +131,7 @@
                     if (i == board.EmptyRow && j == board.EmptyCol)
                         Console.Write(board.EmptyTile); // show empty space
                     else
-                        Console.Write($" {board.Tiles[i, j].ToString().PadLeft(board.TileWidth)} "); // show numbered tile
+                        Console.Write($" {board.GetTile(i, j).DisplayValue.PadLeft(board.TileWidth)} "); // show numbered tile
                     Console.Write("|");
                 }
                 Console.WriteLine();
@@ -173,5 +169,25 @@
                     return null;
             }
         }
+    }
+    class NumberTile : ITile<int>
+    {
+        public NumberTile(int value)
+        {
+            Value = value;
+            DisplayValue = value.ToString();
+        }
+        public int Value { get; }
+        public string DisplayValue { get; }
+    }
+    class ColorTile : ITile<ConsoleColor>
+    {
+        public ColorTile(ConsoleColor color)
+        {
+            Value = color;
+            DisplayValue = color.ToString();
+        }
+        public ConsoleColor Value { get; }
+        public string DisplayValue { get; }
     }
 }
