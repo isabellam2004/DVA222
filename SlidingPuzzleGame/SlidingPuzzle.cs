@@ -1,16 +1,16 @@
 namespace SlidingPuzzleGame
 {
     // The god-class implementation of the Sliding Puzzle game
-    class SlidingPuzzle
+    class SlidingPuzzle<T>
     {
         const string Goal = "Slide the numbered tiles until they appear in ascending order with the empty space in the final position.";
-        IPlayground board;
-        IShuffler shuffler;
-        IWinCondition winCondition;
-        IRenderer renderer;
+        IPlayground<T> board;
+        IShuffler<T> shuffler;
+        IWinCondition<T> winCondition;
+        IRenderer<T> renderer;
         IInputHandling inputHandler;
 
-        public SlidingPuzzle(IPlayground board, IShuffler shuffler, IWinCondition winCondition, IRenderer renderer, IInputHandling inputHandler)
+        public SlidingPuzzle(IPlayground<T> board, IShuffler<T> shuffler, IWinCondition<T> winCondition, IRenderer<T> renderer, IInputHandling inputHandler)
         {
             this.board = board;
             this.shuffler = shuffler;
@@ -30,7 +30,7 @@ namespace SlidingPuzzleGame
         bool Slide(Direction direction) => board.TryDirection(direction);
 
         // Shuffle the board by sliding the empty tile n times in random directions
-        void Shuffle(int n) => shuffler.shuffel(board, n);
+        void Shuffle(int n) => shuffler.shuffle(board, n);
 
         // Check if the board is in the winning configuration
         bool Win() => winCondition.Won(board);
@@ -79,25 +79,6 @@ namespace SlidingPuzzleGame
                 Console.WriteLine("Congrats!");
             else
                 Console.WriteLine("GAME OVER!");
-        }
-    }
-
-    // Program entry point
-    class Program
-    {
-        public static void Main(string[] args)
-        {
-            Random rnd = new Random();
-
-            Playground playground = new Playground(rnd.Next(3, 6));
-            Shuffler shuffler = new Shuffler();
-            WinCondition winCondition = new WinCondition();
-            Renderer renderer = new Renderer();
-            InputHandling inputHandler = new InputHandling();
-            
-            // create a random 3x3 to 5x5 sliding puzzle
-            var g = new SlidingPuzzle(playground, shuffler, winCondition, renderer, inputHandler);
-            g.Play(SlidingPuzzle.DifficultyLevel.Normal);
         }
     }
 }

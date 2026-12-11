@@ -14,7 +14,7 @@
 
         public Playground(ITile<T>[,] initialTiles)
         {
-            size = initialTiles.getLength(0);
+            size = initialTiles.GetLength(0);
             if (size < 2)
                 throw new ArgumentException("The board must be at least 2x2!");
 
@@ -24,11 +24,6 @@
             emptyTile = new string(' ', TileWidth + 2); // empty tile visual
             
             EmptyCol = EmptyRow = size - 1; // empty tile starts at bottom-right
-            
-            // initialize tiles in the winning configuration (ascending order)
-            for (int i = 0; i < size; ++i)
-                for (int j = 0; j < size; ++j)
-                    tiles[i, j] = i * size + j + 1;
         }
 
         public int EmptyRow
@@ -117,7 +112,7 @@
         }
     }
 
-    class ClassicRenderer<T> : IRenderer<T>
+    class ClassicRenderer : IRenderer<int>
     {
         public ClassicRenderer() { }
 
