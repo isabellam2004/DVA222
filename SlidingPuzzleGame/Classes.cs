@@ -170,6 +170,38 @@
         }
     }
 
+    class ColorRenderer : IRenderer<ConsoleColor>
+    {
+        public ColorRenderer() { }
+
+        public void Render(IPlayground<ConsoleColor> board)
+        {
+            for (int i = 0; i < board.Size; ++i)
+            {
+                Console.BackgroundColor = ConsoleColor.Black;
+                Console.Write("|");
+                for (int j = 0; j < board.Size; ++j)
+                {
+                    if (i == board.EmptyRow && j == board.EmptyCol)
+                    {
+                        Console.BackgroundColor = ConsoleColor.Black;
+                        Console.Write(board.EmptyTile); // show empty space
+                    }
+                    else
+                    {
+                        ConsoleColor color = board.GetTile(i, j).Value;
+                        Console.BackgroundColor = color;
+                        Console.Write(board.EmptyTile); // show numbered tile
+                    }
+                    Console.BackgroundColor = ConsoleColor.Black;
+                    Console.Write("|");
+                }
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+        }
+    }
+
     class InputHandling : IInputHandling
     {
         public InputHandling() { }

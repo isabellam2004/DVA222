@@ -6,6 +6,9 @@
         {
             ClassicPuzzle game = new ClassicPuzzle(3);
             game.Play();
+
+            ColorPuzzle cGame = new ColorPuzzle(3);
+            cGame.Play();
         }
     }
 }
