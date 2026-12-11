@@ -2,7 +2,7 @@
 {
 	// Color game
 
-	public class ColorPuzzle
+	class ColorPuzzle
 	{
         readonly string Goal = "Slide the colored tiles until they appear in the correct order with the empty space in the final position.";
         readonly SlidingPuzzle<ConsoleColor> game;
@@ -13,6 +13,7 @@
             ConsoleColor.Green,
             ConsoleColor.Blue,
             ConsoleColor.Yellow,
+            ConsoleColor.Magenta
         };
 
         public ColorPuzzle(int size)
@@ -33,10 +34,9 @@
                 Goal);
         }
 
-        public void Play()
+        public void Play(SlidingPuzzle<ConsoleColor>.DifficultyLevel difficulty)
         {
-            game.Play(SlidingPuzzle<ConsoleColor>.DifficultyLevel.Normal);
+            game.Play(difficulty);
         }
-
     }
 }

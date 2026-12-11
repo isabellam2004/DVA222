@@ -4,11 +4,14 @@
     {
         static void Main()
         {
-            ClassicPuzzle game = new ClassicPuzzle(3);
-            game.Play();
+            Random rnd = new Random();
+            int size = rnd.Next(3, 6);
 
-            ColorPuzzle cGame = new ColorPuzzle(3);
-            cGame.Play();
+            ClassicPuzzle game = new ClassicPuzzle(size);
+            game.Play(SlidingPuzzle<int>.DifficultyLevel.Normal);
+
+            ColorPuzzle cGame = new ColorPuzzle(size);
+            cGame.Play(SlidingPuzzle<ConsoleColor>.DifficultyLevel.Normal);
         }
     }
 }

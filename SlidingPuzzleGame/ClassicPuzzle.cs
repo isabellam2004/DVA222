@@ -1,6 +1,6 @@
 ﻿namespace SlidingPuzzleGame
 {
-	public class ClassicPuzzle
+	class ClassicPuzzle
 	{
 		SlidingPuzzle<int> game;
         readonly string Goal = "Slide the numbered tiles until they appear in ascending order with the empty space in the final position.";
@@ -24,12 +24,9 @@
 
         }
 
-        public void Play()
-
+        public void Play(SlidingPuzzle<int>.DifficultyLevel difficulty)
         {
-            game.Play(SlidingPuzzle<int>.DifficultyLevel.Normal);
+            game.Play(difficulty);
         }
-
-        
-	}
+    }
 }
