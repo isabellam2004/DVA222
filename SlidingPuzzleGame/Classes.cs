@@ -112,16 +112,38 @@
         }
     }
 
-    class ColorWinCondition : IWinCondition<ConsoleColor>      // Handles checking if the board is in the winning configuration for color tiles
+    class ColorWinCondition : IWinCondition<ConsoleColor>
     {
-        public ColorWinCondition() { }
         public bool Won(IPlayground<ConsoleColor> board)
         {
-            // empty tile must be in bottom-right
+            // Check that the empty tile is in the correct position
             if (board.EmptyRow != board.Size - 1 || board.EmptyCol != board.Size - 1)
                 return false;
 
-            // all tiles must be in the correct color order
+            HashSet<ConsoleColor> visitedColors = new HashSet<ConsoleColor>();
+            ConsoleColor previousColor = board.GetTile(0, 0).Value;             // Remember previous color, starting with the first tile
+
+            visitedColors.Add(previousColor);
+
+            for (int i = 0; i < board.Size; ++i)
+                for (int j = 0; j < board.Size; ++j)
+                {
+                    // Ignore the empty tile
+                    if (i == board.EmptyRow && j == board.EmptyCol)
+                        continue;
+
+                    ConsoleColor currentColor = board.GetTile(i, j).Value;
+
+                    if (currentColor != previousColor)
+                    {
+                        if (visitedColors.Contains(currentColor))       // If the color has been visited in a previous segment/group, the puzzle is not solved
+                            return false;
+
+                        visitedColors.Add(currentColor);
+                        previousColor = currentColor;
+                    }
+                }
+            return true;
         }
     }
 
