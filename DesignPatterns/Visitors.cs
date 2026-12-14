@@ -2,23 +2,26 @@
 using System.Text;
 using System.Collections.Generic;
 
-interface IVisitable
+interface IVisitable        // Interface for elements/objects that can be visited by a visitor
 {
-    void Accept(IVisitor vtor);
+    void Accept(IVisitor vtor); // Requires an Accept method that takes a visitor as an argument
 }
 
-interface IVisitor
+interface IVisitor      // Interface for visitors that can visit elements/objects
 {
-    void Visit(Literal elem);
+    void Visit(Literal elem);   // Requires a Visit method for each type of element/object that can be visited 
     void Visit(Add elem);
     void Visit(Mul elem);
+    void Visit(Div elem);
+    void Visit(Fct elem);
+    void Visit(Max elem);
 }
 
-class Evaluator : IVisitor
+class Evaluator : IVisitor  // Visitor that evaluates the expression represented by the elements/objects (Does whatever calculation is necessary to evaluate the expression)
 {
-    public Evaluator(IVisitable t)
+    public Evaluator(IVisitable t)  // Constructor that takes a visitable element/object and evaluates it
     {
-        s = new Stack<int>();
+        s = new Stack<int>();  
         t.Accept(this);
     }
     public void Visit(Literal e)
@@ -41,12 +44,24 @@ class Evaluator : IVisitor
         int right = s.Pop();
         s.Push(left * right);
     }
-    public void Clear() => s.Clear();
-    public override string ToString() => s.Peek().ToString();
+    public void Visit(Div e)
+    {
+        throw new NotImplementedException();
+    }
+    public void Visit(Fct e)
+    {
+        throw new NotImplementedException();
+    }
+    public void Visit(Max e)
+    {
+        throw new NotImplementedException();
+    }
+    public void Clear() => s.Clear();   
+    public override string ToString() => s.Peek().ToString();   
     private Stack<int> s;
 }
 
-class Stringifier : IVisitor
+class Stringifier : IVisitor    // Visitor that converts the expression represented by the elements/objects into a string representation
 {
     public Stringifier(IVisitable t)
     {
@@ -70,6 +85,18 @@ class Stringifier : IVisitor
         e.Left.Accept(this);
         s.Append("*");
         e.Right.Accept(this);
+    }
+    public void Visit(Div e)
+    {
+        throw new NotImplementedException();
+    }
+    public void Visit(Fct e)
+    {
+        throw new NotImplementedException();
+    }
+    public void Visit(Max e)
+    {
+        throw new NotImplementedException();
     }
     public void Clear() => s.Clear();
     public override string ToString() => s.ToString();
@@ -108,6 +135,24 @@ class Add : IVisitable
     public readonly IVisitable Left, Right;
 }
 
+class Div : IVisitable
+{
+    // Constructor that takes two visitable elements/objects representing the left and right operands of the division operation
+    throw new NotImplementedException();
+}
+
+class Fct : IVisitable
+{
+    // Constructor that takes a visitable element/object representing the operand of the factorial operation
+    throw new NotImplementedException();
+}
+
+class Max : IVisitable
+{
+    // Constructor that takes a finite number of visitablel elements and stores them in a list for the max operation?
+    throw new NotImplementedException();
+}
+
 class Program
 {
     static void Main()
@@ -115,4 +160,5 @@ class Program
         IVisitable t = new Mul(new Literal(7), new Add(new Literal(3), new Literal(4)));
         Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
     }
+    // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
 }
