@@ -57,14 +57,14 @@ namespace DesignPatterns
             e.Right.Accept(this);
             int right = s.Pop();
             if (right == 0)
-                throw new DivideByZeroException("Cannot divide by zero!");
+                throw new DivideByZeroException();
 
             s.Push(left / right);
         }
         public void Visit(Fct e)
         {
             if (e.Value < 0)
-                throw new FactorialOfNegativeException("The factorial of a negative number cannot be calculated!");
+                throw new FactorialOfNegativeException();
 
             int tmp = 1;
             for (int i = 1; i <= e.Value; i++)
@@ -205,10 +205,14 @@ namespace DesignPatterns
 
     class FactorialOfNegativeException : ArgumentException
     {
-        public FactorialOfNegativeException() { }
+        // Two constructors for if an exception message is added or not
+        public FactorialOfNegativeException()
+        {
+            Console.WriteLine("Unhandled exception. FactorialOfNegativeException: Attempted to calculate factorial of negative value.");
+        }
         public FactorialOfNegativeException(string str)
         {
-            Console.WriteLine($"{str}");
+            Console.WriteLine($"Unhandled exception. FactorialOfNegativeException: {str}");
         }
     }
 
@@ -218,7 +222,7 @@ namespace DesignPatterns
         static void Main()
         {
             //IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(0)));
-            IVisitable t = new Fct(15);
+            IVisitable t = new Fct(-1);
             Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
         }
         // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
