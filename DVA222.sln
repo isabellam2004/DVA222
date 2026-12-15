@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Map", "Map\Map.csproj", "{9
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SlidingPuzzleGame", "SlidingPuzzleGame\SlidingPuzzleGame.csproj", "{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DesignPatterns", "DesignPatterns\DesignPatterns.csproj", "{CF2FBA90-A71B-410E-921F-224BE71843CF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1D8E6B41-F97C-4CDA-A659-6763A78C14F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF2FBA90-A71B-410E-921F-224BE71843CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF2FBA90-A71B-410E-921F-224BE71843CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF2FBA90-A71B-410E-921F-224BE71843CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF2FBA90-A71B-410E-921F-224BE71843CF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
