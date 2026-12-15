@@ -13,7 +13,7 @@ namespace DesignPatterns
         void Visit(Add elem);
         void Visit(Mul elem);
         void Visit(Div elem);
-        //void Visit(Fct elem);
+        void Visit(Fct elem);
         //void Visit(Max elem);
     }
 
@@ -61,10 +61,17 @@ namespace DesignPatterns
 
             s.Push(left / right);
         }
-        //public void Visit(Fct e)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Visit(Fct e)
+        {
+            if (e.Value < 0)
+                throw new FactorialOfNegativeException("The factorial of a negative number cannot be calculated!");
+
+            int tmp = 1;
+            for (int i = 1; i <= e.Value; i++)
+                tmp *= i;
+
+            s.Push(tmp);
+        }
         //public void Visit(Max e)
         //{
         //    throw new NotImplementedException();
@@ -109,10 +116,11 @@ namespace DesignPatterns
             s.Append("/");
             e.Right.Accept(this);
         }
-        //public void Visit(Fct e)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Visit(Fct e)
+        {
+            s.Append(e.Value);
+            s.Append("!");
+        }
         //public void Visit(Max e)
         //{
         //    throw new NotImplementedException();
@@ -177,21 +185,40 @@ namespace DesignPatterns
         public readonly IVisitable Left, Right;
     }
 
-    //class Fct : IVisitable
-    //{
-    //    // Constructor that takes a visitable element/object representing the operand of the factorial operation
-    //}
+    class Fct : IVisitable
+    {
+        public readonly int Value;
+
+        // Constructor that takes a visitable element/object representing the operand of the factorial operation
+        public Fct(int Value)
+        {
+            this.Value = Value;
+        }
+
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
+    }
 
     //class Max : IVisitable
     //{
     //    // Constructor that takes a finite number of visitablel elements and stores them in a list for the max operation?
     //}
 
+    class FactorialOfNegativeException : ArgumentException
+    {
+        public FactorialOfNegativeException() { }
+        public FactorialOfNegativeException(string str)
+        {
+            Console.WriteLine($"{str}");
+        }
+    }
+
+
     class Program
     {
         static void Main()
         {
-            IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(0)));
+            //IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(0)));
+            IVisitable t = new Fct(15);
             Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
         }
         // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
