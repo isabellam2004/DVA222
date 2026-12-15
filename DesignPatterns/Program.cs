@@ -12,7 +12,7 @@ namespace DesignPatterns
         void Visit(Literal elem);   // Requires a Visit method for each type of element/object that can be visited 
         void Visit(Add elem);
         void Visit(Mul elem);
-        //void Visit(Div elem);
+        void Visit(Div elem);
         //void Visit(Fct elem);
         //void Visit(Max elem);
     }
@@ -33,22 +33,34 @@ namespace DesignPatterns
         {
             e.Left.Accept(this);
             int left = s.Pop();
+
             e.Right.Accept(this);
             int right = s.Pop();
+
             s.Push(left + right);
         }
         public void Visit(Mul e)
         {
             e.Left.Accept(this);
             int left = s.Pop();
+
             e.Right.Accept(this);
             int right = s.Pop();
+
             s.Push(left * right);
         }
-        //public void Visit(Div e)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Visit(Div e)
+        {
+            e.Left.Accept(this);
+            int left = s.Pop();
+
+            e.Right.Accept(this);
+            int right = s.Pop();
+            if (right == 0)
+                throw new DivideByZeroException("Cannot divide by zero!");
+
+            s.Push(left / right);
+        }
         //public void Visit(Fct e)
         //{
         //    throw new NotImplementedException();
@@ -91,10 +103,12 @@ namespace DesignPatterns
             s.Append("*");
             e.Right.Accept(this);
         }
-        //public void Visit(Div e)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Visit(Div e)
+        {
+            e.Left.Accept(this);
+            s.Append("/");
+            e.Right.Accept(this);
+        }
         //public void Visit(Fct e)
         //{
         //    throw new NotImplementedException();
@@ -149,10 +163,19 @@ namespace DesignPatterns
         public readonly IVisitable Left, Right;
     }
 
-    //class Div : IVisitable
-    //{
-    //    // Constructor that takes two visitable elements/objects representing the left and right operands of the division operation
-    //}
+    class Div : IVisitable
+    {
+        // Constructor that takes two visitable elements/objects representing the left and right operands of the division operation
+        public Div(IVisitable Left, IVisitable Right)
+        {
+            this.Left = Left;
+            this.Right = Right;
+        }
+
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
+
+        public readonly IVisitable Left, Right;
+    }
 
     //class Fct : IVisitable
     //{
@@ -168,7 +191,7 @@ namespace DesignPatterns
     {
         static void Main()
         {
-            IVisitable t = new Mul(new Literal(7), new Add(new Literal(3), new Literal(4)));
+            IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(0)));
             Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
         }
         // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
