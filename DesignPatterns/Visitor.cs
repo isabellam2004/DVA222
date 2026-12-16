@@ -52,43 +52,45 @@ namespace DesignPatterns
         }
         public void Visit(Div e)
         {
-            e.Left.Accept(this);
-            int left = s.Pop();
+            e.Left.Accept(this);    // Accepts the inparameter which will add the value in Left to the stack
+            int left = s.Pop();     // Pops the value and stroes it in the left variable
 
-            e.Right.Accept(this);
+            e.Right.Accept(this);   // Same with the value stored in Right
             int right = s.Pop();
-            if (right == 0)
+            if (right == 0)         // Checks if division by zero is tried
                 throw new DivideByZeroException();
 
-            s.Push(left / right);
+            s.Push(left / right);   // Pushes left divided by right to the stack
         }
         public void Visit(Fct e)
         {
-            if (e.Value < 0)
-                throw new FactorialOfNegativeException();
+            e.Value.Accept(this);
+            int value = s.Pop();    // Stroes value of the inparameter
+            if (value < 0)          // Checks if factorial of negative value is tried
+                throw new FactorialOfNegativeException("Cannot calculate factorial of negatives.");
 
-            int tmp = 1;
-            for (int i = 1; i <= e.Value; i++)
-                tmp *= i;
+            int factorial = 1;
+            for (int i = 1; i <= value; i++)    // Calculates the factorial of the value
+                factorial *= i;
 
-            s.Push(tmp);
+            s.Push(factorial);    // Pushes the factorial
         }
         public void Visit(Max e)
         {
-            IEnumerator<IVisitable> iterator = e.GetEnumerator();
+            IEnumerator<IVisitable> iterator = e.GetEnumerator(); // Creates an enumerator for the Max operation to iterate through the arguments
 
-            iterator.MoveNext();
+            iterator.MoveNext();    // Moves to the first argument and accepts it, which will push its value to the stack
             iterator.Current.Accept(this);
             int max = s.Pop();
 
-            while(iterator.MoveNext())
+            while(iterator.MoveNext())  // Iterates through the remaining arguments, accepting each one and comparing its value to the current max
             {
                 iterator.Current.Accept(this);
                 int current = s.Pop();
                 if (current > max)
                     max = current;
             }
-            s.Push(max);
+            s.Push(max);    // Pushes the maximum value found to the stack
         }
 
         public void Clear() => s.Clear();
@@ -126,30 +128,32 @@ namespace DesignPatterns
         }
         public void Visit(Div e)
         {
+            // The sequence bellow will create the string "Left.Value/Right.Value"
             e.Left.Accept(this);
             s.Append("/");
             e.Right.Accept(this);
         }
         public void Visit(Fct e)
         {
-            s.Append(e.Value);
-            s.Append("!");
+            // The sequence bellow will create the string (Value)!
+            s.Append("(");
+            e.Value.Accept(this);
+            s.Append(")!");
         }
         public void Visit(Max e)
         {
-            s.Append("max(");
+            s.Append("max{");
 
-            IEnumerator<IVisitable> iterator = e.GetEnumerator();
+            IEnumerator<IVisitable> iterator = e.GetEnumerator();   // Creates an enumerator for the Max operation to iterate through the arguments
             iterator.MoveNext();
-            iterator.Current.Accept(this);
-            while(iterator.MoveNext())
+            iterator.Current.Accept(this);  // Accepts the first argument and appends its string representation to the StringBuilder
+            while (iterator.MoveNext())  // Iterates through the remaining arguments, accepting each one and appending a comma between them
             {
                 s.Append(",");
                 iterator.Current.Accept(this);
             }
 
-
-            s.Append(")");
+            s.Append("}");
         }
 
         public void Clear() => s.Clear();
@@ -213,10 +217,10 @@ namespace DesignPatterns
 
     class Fct : IVisitable
     {
-        public readonly int Value;
+        public readonly IVisitable Value;
 
         // Constructor that takes a visitable element/object representing the operand of the factorial operation
-        public Fct(int Value)
+        public Fct(IVisitable Value)
         {
             this.Value = Value;
         }
@@ -224,21 +228,22 @@ namespace DesignPatterns
         public void Accept(IVisitor vtor) => vtor.Visit(this);
     }
 
-    class Max : IVisitable, IEnumerable<IVisitable>
+    class Max : IVisitable, IEnumerable<IVisitable>     // Max operation class that implements IVisitable and IEnumerable<IVisitable> to allow iteration through its arguments
     {
         private readonly List<IVisitable> Arguments;
 
-        public Max(List<IVisitable> arguments)
+        public Max(IEnumerable<IVisitable> arguments)
         {
-            if (arguments.Count == 0)
+            this.Arguments = new List<IVisitable>(arguments);
+            if (Arguments.Count == 0)
                 throw new ArgumentException("No arguments provided for Max operation.");
-            this.Arguments = new List<IVisitable>(arguments);   // Create a new list to store the arguments for the Max operation that cant be modified outside of the class
         }
         
         public IEnumerator<IVisitable> GetEnumerator() => new MaxIterator(Arguments);
-        public void Accept(IVisitor vtor) => vtor.Visit(this);
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
     
     class FactorialOfNegativeException : ArgumentException
@@ -246,11 +251,11 @@ namespace DesignPatterns
         // Two constructors for if an exception message is added or not
         public FactorialOfNegativeException()
         {
-            Console.WriteLine("Unhandled exception. FactorialOfNegativeException: Attempted to calculate factorial of negative value.");
+            Console.WriteLine($"FactorialOfNegativeException");
         }
         public FactorialOfNegativeException(string str)
         {
-            Console.WriteLine($"Unhandled exception. FactorialOfNegativeException: {str}");
+            Console.WriteLine(str);
         }
     }
 
@@ -264,7 +269,7 @@ namespace DesignPatterns
             this.Arguments = arguments;
         }
 
-        public bool MoveNext()
+        public bool MoveNext()  // Moves to the next argument in the list and returns true if there is a next argument, false otherwise
         {
             if (currentPosition < -1 || currentPosition > Arguments.Count)
                 throw new InvalidOperationException("Position is out of bounds.");
@@ -274,31 +279,34 @@ namespace DesignPatterns
             currentPosition++;
             return (currentPosition < Arguments.Count);
         }
+
         public IVisitable Current
         {
             get { return Arguments[currentPosition]; }
         }
+
         public void Reset()
         {
             currentPosition = -1;
         }
+
         void IDisposable.Dispose() { }
+
         object IEnumerator.Current => Current;
     }
 
+    //class Program
+    //{
+    //    static void Main()
+    //    {
+    //        IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(2)));
+    //        //IVisitable t = new Fct(new Literal(5));
+    //        Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
 
-    class Program
-    {
-        static void Main()
-        {
-            IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(2)));
-            // IVisitable t = new Fct(-1);
-            Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
-
-            //IVisitable t2 = new Max(new List<IVisitable> { new Literal(5), new Add(new Literal(4), new Literal(3)), new Mul(new Literal(2), new Literal(3))});
-            //Console.WriteLine(new Stringifier(t2) + "=" + new Evaluator(t2));
-            IVisitable t2 = new Max(new List<IVisitable>());
-        }
-        // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
-    }
+    //        //IVisitable t2 = new Max(new List<IVisitable> { new Literal(5), new Add(new Literal(4), new Literal(3)), new Mul(new Literal(2), new Literal(3))});
+    //        //Console.WriteLine(new Stringifier(t2) + "=" + new Evaluator(t2));
+    //        //IVisitable t2 = new Max(new List<IVisitable>());
+    //    }
+    //    // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
+    //}
 }
