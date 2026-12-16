@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Collections;
 
 namespace DesignPatterns
 {
@@ -12,9 +13,9 @@ namespace DesignPatterns
         void Visit(Literal elem);   // Requires a Visit method for each type of element/object that can be visited 
         void Visit(Add elem);
         void Visit(Mul elem);
-        //void Visit(Div elem);
-        //void Visit(Fct elem);
-        //void Visit(Max elem);
+        void Visit(Div elem);
+        void Visit(Fct elem);
+        void Visit(Max elem);
     }
 
     class Evaluator : IVisitor  // Visitor that evaluates the expression represented by the elements/objects (Does whatever calculation is necessary to evaluate the expression)
@@ -33,30 +34,62 @@ namespace DesignPatterns
         {
             e.Left.Accept(this);
             int left = s.Pop();
+
             e.Right.Accept(this);
             int right = s.Pop();
+
             s.Push(left + right);
         }
         public void Visit(Mul e)
         {
             e.Left.Accept(this);
             int left = s.Pop();
+
             e.Right.Accept(this);
             int right = s.Pop();
+
             s.Push(left * right);
         }
-        //public void Visit(Div e)
-        //{
-        //    throw new NotImplementedException();
-        //}
-        //public void Visit(Fct e)
-        //{
-        //    throw new NotImplementedException();
-        //}
-        //public void Visit(Max e)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Visit(Div e)
+        {
+            e.Left.Accept(this);
+            int left = s.Pop();
+
+            e.Right.Accept(this);
+            int right = s.Pop();
+            if (right == 0)
+                throw new DivideByZeroException();
+
+            s.Push(left / right);
+        }
+        public void Visit(Fct e)
+        {
+            if (e.Value < 0)
+                throw new FactorialOfNegativeException();
+
+            int tmp = 1;
+            for (int i = 1; i <= e.Value; i++)
+                tmp *= i;
+
+            s.Push(tmp);
+        }
+        public void Visit(Max e)
+        {
+            IEnumerator<IVisitable> iterator = e.GetEnumerator();
+
+            iterator.MoveNext();
+            iterator.Current.Accept(this);
+            int max = s.Pop();
+
+            while(iterator.MoveNext())
+            {
+                iterator.Current.Accept(this);
+                int current = s.Pop();
+                if (current > max)
+                    max = current;
+            }
+            s.Push(max);
+        }
 
         public void Clear() => s.Clear();
 
@@ -91,18 +124,33 @@ namespace DesignPatterns
             s.Append("*");
             e.Right.Accept(this);
         }
-        //public void Visit(Div e)
-        //{
-        //    throw new NotImplementedException();
-        //}
-        //public void Visit(Fct e)
-        //{
-        //    throw new NotImplementedException();
-        //}
-        //public void Visit(Max e)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Visit(Div e)
+        {
+            e.Left.Accept(this);
+            s.Append("/");
+            e.Right.Accept(this);
+        }
+        public void Visit(Fct e)
+        {
+            s.Append(e.Value);
+            s.Append("!");
+        }
+        public void Visit(Max e)
+        {
+            s.Append("max(");
+
+            IEnumerator<IVisitable> iterator = e.GetEnumerator();
+            iterator.MoveNext();
+            iterator.Current.Accept(this);
+            while(iterator.MoveNext())
+            {
+                s.Append(",");
+                iterator.Current.Accept(this);
+            }
+
+
+            s.Append(")");
+        }
 
         public void Clear() => s.Clear();
 
@@ -149,27 +197,107 @@ namespace DesignPatterns
         public readonly IVisitable Left, Right;
     }
 
-    //class Div : IVisitable
-    //{
-    //    // Constructor that takes two visitable elements/objects representing the left and right operands of the division operation
-    //}
+    class Div : IVisitable
+    {
+        // Constructor that takes two visitable elements/objects representing the left and right operands of the division operation
+        public Div(IVisitable Left, IVisitable Right)
+        {
+            this.Left = Left;
+            this.Right = Right;
+        }
 
-    //class Fct : IVisitable
-    //{
-    //    // Constructor that takes a visitable element/object representing the operand of the factorial operation
-    //}
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
 
-    //class Max : IVisitable
-    //{
-    //    // Constructor that takes a finite number of visitablel elements and stores them in a list for the max operation?
-    //}
+        public readonly IVisitable Left, Right;
+    }
+
+    class Fct : IVisitable
+    {
+        public readonly int Value;
+
+        // Constructor that takes a visitable element/object representing the operand of the factorial operation
+        public Fct(int Value)
+        {
+            this.Value = Value;
+        }
+
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
+    }
+
+    class Max : IVisitable, IEnumerable<IVisitable>
+    {
+        private readonly List<IVisitable> Arguments;
+
+        public Max(List<IVisitable> arguments)
+        {
+            if (arguments.Count == 0)
+                throw new ArgumentException("No arguments provided for Max operation.");
+            this.Arguments = new List<IVisitable>(arguments);   // Create a new list to store the arguments for the Max operation that cant be modified outside of the class
+        }
+        
+        public IEnumerator<IVisitable> GetEnumerator() => new MaxIterator(Arguments);
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    }
+    
+    class FactorialOfNegativeException : ArgumentException
+    {
+        // Two constructors for if an exception message is added or not
+        public FactorialOfNegativeException()
+        {
+            Console.WriteLine("Unhandled exception. FactorialOfNegativeException: Attempted to calculate factorial of negative value.");
+        }
+        public FactorialOfNegativeException(string str)
+        {
+            Console.WriteLine($"Unhandled exception. FactorialOfNegativeException: {str}");
+        }
+    }
+
+    class MaxIterator : IEnumerator<IVisitable>     // Iterator for the Max operation
+    {
+        private readonly List<IVisitable> Arguments;
+        private int currentPosition = -1;   // Because movenext is called before current
+
+        public MaxIterator(List<IVisitable> arguments)
+        {
+            this.Arguments = arguments;
+        }
+
+        public bool MoveNext()
+        {
+            if (currentPosition < -1 || currentPosition > Arguments.Count)
+                throw new InvalidOperationException("Position is out of bounds.");
+            if (currentPosition >= Arguments.Count)
+                return false;
+
+            currentPosition++;
+            return (currentPosition < Arguments.Count);
+        }
+        public IVisitable Current
+        {
+            get { return Arguments[currentPosition]; }
+        }
+        public void Reset()
+        {
+            currentPosition = -1;
+        }
+        void IDisposable.Dispose() { }
+        object IEnumerator.Current => Current;
+    }
+
 
     class Program
     {
         static void Main()
         {
-            IVisitable t = new Mul(new Literal(7), new Add(new Literal(3), new Literal(4)));
+            IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(2)));
+            // IVisitable t = new Fct(-1);
             Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
+
+            //IVisitable t2 = new Max(new List<IVisitable> { new Literal(5), new Add(new Literal(4), new Literal(3)), new Mul(new Literal(2), new Literal(3))});
+            //Console.WriteLine(new Stringifier(t2) + "=" + new Evaluator(t2));
+            IVisitable t2 = new Max(new List<IVisitable>());
         }
         // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
     }
