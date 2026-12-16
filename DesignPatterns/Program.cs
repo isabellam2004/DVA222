@@ -67,7 +67,7 @@ namespace DesignPatterns
             e.Value.Accept(this);
             int value = s.Pop();
             if (value < 0)
-                throw new FactorialOfNegativeException();
+                throw new FactorialOfNegativeException("cannot calculate factorial of negatives");
 
             int tmp = 1;
             for (int i = 1; i <= value; i++)
@@ -150,7 +150,6 @@ namespace DesignPatterns
                 s.Append(",");
                 iterator.Current.Accept(this);
             }
-
 
             s.Append(")");
         }
@@ -249,11 +248,11 @@ namespace DesignPatterns
         // Two constructors for if an exception message is added or not
         public FactorialOfNegativeException()
         {
-            Console.WriteLine("Unhandled exception. FactorialOfNegativeException: Attempted to calculate factorial of negative value.");
+            Console.WriteLine($"FactorialOfNegativeException");
         }
         public FactorialOfNegativeException(string str)
         {
-            Console.WriteLine($"Unhandled exception. FactorialOfNegativeException: {str}");
+            Console.WriteLine(str);
         }
     }
 
