@@ -77,20 +77,20 @@ namespace DesignPatterns
         }
         public void Visit(Max e)
         {
-            IEnumerator<IVisitable> iterator = e.GetEnumerator();
+            IEnumerator<IVisitable> iterator = e.GetEnumerator(); // Creates an enumerator for the Max operation to iterate through the arguments
 
-            iterator.MoveNext();
+            iterator.MoveNext();    // Moves to the first argument and accepts it, which will push its value to the stack
             iterator.Current.Accept(this);
             int max = s.Pop();
 
-            while(iterator.MoveNext())
+            while(iterator.MoveNext())  // Iterates through the remaining arguments, accepting each one and comparing its value to the current max
             {
                 iterator.Current.Accept(this);
                 int current = s.Pop();
                 if (current > max)
                     max = current;
             }
-            s.Push(max);
+            s.Push(max);    // Pushes the maximum value found to the stack
         }
 
         public void Clear() => s.Clear();
@@ -144,10 +144,10 @@ namespace DesignPatterns
         {
             s.Append("max{");
 
-            IEnumerator<IVisitable> iterator = e.GetEnumerator();
+            IEnumerator<IVisitable> iterator = e.GetEnumerator();   // Creates an enumerator for the Max operation to iterate through the arguments
             iterator.MoveNext();
-            iterator.Current.Accept(this);
-            while(iterator.MoveNext())
+            iterator.Current.Accept(this);  // Accepts the first argument and appends its string representation to the StringBuilder
+            while (iterator.MoveNext())  // Iterates through the remaining arguments, accepting each one and appending a comma between them
             {
                 s.Append(",");
                 iterator.Current.Accept(this);
@@ -228,7 +228,7 @@ namespace DesignPatterns
         public void Accept(IVisitor vtor) => vtor.Visit(this);
     }
 
-    class Max : IVisitable, IEnumerable<IVisitable>
+    class Max : IVisitable, IEnumerable<IVisitable>     // Max operation class that implements IVisitable and IEnumerable<IVisitable> to allow iteration through its arguments
     {
         private readonly List<IVisitable> Arguments;
 
@@ -269,7 +269,7 @@ namespace DesignPatterns
             this.Arguments = arguments;
         }
 
-        public bool MoveNext()
+        public bool MoveNext()  // Moves to the next argument in the list and returns true if there is a next argument, false otherwise
         {
             if (currentPosition < -1 || currentPosition > Arguments.Count)
                 throw new InvalidOperationException("Position is out of bounds.");
