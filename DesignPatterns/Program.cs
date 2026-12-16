@@ -238,9 +238,10 @@ namespace DesignPatterns
         }
         
         public IEnumerator<IVisitable> GetEnumerator() => new MaxIterator(Arguments);
-        public void Accept(IVisitor vtor) => vtor.Visit(this);
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
+        public void Accept(IVisitor vtor) => vtor.Visit(this);
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
     
     class FactorialOfNegativeException : ArgumentException
@@ -276,15 +277,19 @@ namespace DesignPatterns
             currentPosition++;
             return (currentPosition < Arguments.Count);
         }
+
         public IVisitable Current
         {
             get { return Arguments[currentPosition]; }
         }
+
         public void Reset()
         {
             currentPosition = -1;
         }
+
         void IDisposable.Dispose() { }
+
         object IEnumerator.Current => Current;
     }
 

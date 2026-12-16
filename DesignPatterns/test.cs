@@ -1,4 +1,5 @@
 ﻿using System;
+
 namespace DesignPatterns
 {
     class Program
@@ -41,8 +42,7 @@ namespace DesignPatterns
         }
         static void MaxCase()
         {
-            IVisitable[] args = new IVisitable[] { new Add(new Literal(-2), new
-            Literal(9)), new Literal(6), new Literal(0) };
+            IVisitable[] args = new IVisitable[] { new Add(new Literal(-2), new Literal(9)), new Literal(6), new Literal(0) };
             IVisitable exp = new Max(args);
             Console.Write(new Stringifier(exp) + " = ");
             Console.WriteLine(new Evaluator(exp));
