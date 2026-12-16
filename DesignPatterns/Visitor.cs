@@ -52,28 +52,28 @@ namespace DesignPatterns
         }
         public void Visit(Div e)
         {
-            e.Left.Accept(this);
-            int left = s.Pop();
+            e.Left.Accept(this);    // Accepts the inparameter which will add the value in Left to the stack
+            int left = s.Pop();     // Pops the value and stroes it in the left variable
 
-            e.Right.Accept(this);
+            e.Right.Accept(this);   // Same with the value stored in Right
             int right = s.Pop();
-            if (right == 0)
+            if (right == 0)         // Checks if division by zero is tried
                 throw new DivideByZeroException();
 
-            s.Push(left / right);
+            s.Push(left / right);   // Pushes left divided by right to the stack
         }
         public void Visit(Fct e)
         {
             e.Value.Accept(this);
-            int value = s.Pop();
-            if (value < 0)
+            int value = s.Pop();    // Stroes value of the inparameter
+            if (value < 0)          // Checks if factorial of negative value is tried
                 throw new FactorialOfNegativeException("Cannot calculate factorial of negatives.");
 
-            int tmp = 1;
-            for (int i = 1; i <= value; i++)
-                tmp *= i;
+            int factorial = 1;
+            for (int i = 1; i <= value; i++)    // Calculates the factorial of the value
+                factorial *= i;
 
-            s.Push(tmp);
+            s.Push(factorial);    // Pushes the factorial
         }
         public void Visit(Max e)
         {
@@ -128,19 +128,21 @@ namespace DesignPatterns
         }
         public void Visit(Div e)
         {
+            // The sequence bellow will create the string "Left.Value/Right.Value"
             e.Left.Accept(this);
             s.Append("/");
             e.Right.Accept(this);
         }
         public void Visit(Fct e)
         {
+            // The sequence bellow will create the string (Value)!
             s.Append("(");
             e.Value.Accept(this);
             s.Append(")!");
         }
         public void Visit(Max e)
         {
-            s.Append("max(");
+            s.Append("max{");
 
             IEnumerator<IVisitable> iterator = e.GetEnumerator();
             iterator.MoveNext();
@@ -151,7 +153,7 @@ namespace DesignPatterns
                 iterator.Current.Accept(this);
             }
 
-            s.Append(")");
+            s.Append("}");
         }
 
         public void Clear() => s.Clear();
@@ -293,20 +295,18 @@ namespace DesignPatterns
         object IEnumerator.Current => Current;
     }
 
-    /*
-    class Program
-    {
-        static void Main()
-        {
-            IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(2)));
-            // IVisitable t = new Fct(-1);
-            Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
+    //class Program
+    //{
+    //    static void Main()
+    //    {
+    //        IVisitable t = new Mul(new Literal(7), new Div(new Literal(8), new Literal(2)));
+    //        //IVisitable t = new Fct(new Literal(5));
+    //        Console.WriteLine(new Stringifier(t) + "=" + new Evaluator(t));
 
-            //IVisitable t2 = new Max(new List<IVisitable> { new Literal(5), new Add(new Literal(4), new Literal(3)), new Mul(new Literal(2), new Literal(3))});
-            //Console.WriteLine(new Stringifier(t2) + "=" + new Evaluator(t2));
-            IVisitable t2 = new Max(new List<IVisitable>());
-        }
-        // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
-    }
-    */
+    //        //IVisitable t2 = new Max(new List<IVisitable> { new Literal(5), new Add(new Literal(4), new Literal(3)), new Mul(new Literal(2), new Literal(3))});
+    //        //Console.WriteLine(new Stringifier(t2) + "=" + new Evaluator(t2));
+    //        //IVisitable t2 = new Max(new List<IVisitable>());
+    //    }
+    //    // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
+    //}
 }
