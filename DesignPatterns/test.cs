@@ -12,12 +12,12 @@ namespace DesignPatterns
             /* ADD MORE CATCH BLOCKS HERE */
             catch (DivideByZeroException)
             {
-                Console.WriteLine("Cannot divide by zero");
+                Console.WriteLine("Cannot divide by zero.");
             }
             catch (FactorialOfNegativeException) { }
             catch (ArgumentException)
             {
-                Console.WriteLine("Passed argument are not correct");
+                Console.WriteLine("Passed argument are not correct.");
             }
         }
         static void DivCase()

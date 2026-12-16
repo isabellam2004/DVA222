@@ -67,7 +67,7 @@ namespace DesignPatterns
             e.Value.Accept(this);
             int value = s.Pop();
             if (value < 0)
-                throw new FactorialOfNegativeException("cannot calculate factorial of negatives");
+                throw new FactorialOfNegativeException("Cannot calculate factorial of negatives.");
 
             int tmp = 1;
             for (int i = 1; i <= value; i++)
