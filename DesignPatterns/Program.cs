@@ -64,11 +64,13 @@ namespace DesignPatterns
         }
         public void Visit(Fct e)
         {
-            if (e.Value < 0)
+            e.Value.Accept(this);
+            int value = s.Pop();
+            if (value < 0)
                 throw new FactorialOfNegativeException();
 
             int tmp = 1;
-            for (int i = 1; i <= e.Value; i++)
+            for (int i = 1; i <= value; i++)
                 tmp *= i;
 
             s.Push(tmp);
@@ -132,8 +134,9 @@ namespace DesignPatterns
         }
         public void Visit(Fct e)
         {
-            s.Append(e.Value);
-            s.Append("!");
+            s.Append("(");
+            e.Value.Accept(this);
+            s.Append(")!");
         }
         public void Visit(Max e)
         {
@@ -213,10 +216,10 @@ namespace DesignPatterns
 
     class Fct : IVisitable
     {
-        public readonly int Value;
+        public readonly IVisitable Value;
 
         // Constructor that takes a visitable element/object representing the operand of the factorial operation
-        public Fct(int Value)
+        public Fct(IVisitable Value)
         {
             this.Value = Value;
         }
@@ -228,11 +231,11 @@ namespace DesignPatterns
     {
         private readonly List<IVisitable> Arguments;
 
-        public Max(List<IVisitable> arguments)
+        public Max(IEnumerable<IVisitable> arguments)
         {
-            if (arguments.Count == 0)
+            this.Arguments = new List<IVisitable>(arguments);
+            if (Arguments.Count == 0)
                 throw new ArgumentException("No arguments provided for Max operation.");
-            this.Arguments = new List<IVisitable>(arguments);   // Create a new list to store the arguments for the Max operation that cant be modified outside of the class
         }
         
         public IEnumerator<IVisitable> GetEnumerator() => new MaxIterator(Arguments);
@@ -286,7 +289,7 @@ namespace DesignPatterns
         object IEnumerator.Current => Current;
     }
 
-
+    /*
     class Program
     {
         static void Main()
@@ -301,4 +304,5 @@ namespace DesignPatterns
         }
         // End results is represented by stringifier = evaluator, where stringifier is the string representing the original expression and evaluator is the result of the evaluation of the expression.
     }
+    */
 }
