@@ -7,7 +7,7 @@ namespace PRO1
         public Client()
         {
         
-            int rows = -2;          // Configuring grid dimensions
+            int rows = 2;          // Configuring grid dimensions
             int columns = 3;
             int cellsize = 150;
             
