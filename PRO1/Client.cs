@@ -6,8 +6,8 @@ namespace PRO1
         
         public Client()
         {
-            // Sets all variables to whatever
-            int rows = 2;
+        
+            int rows = -2;          // Configuring grid dimensions
             int columns = 3;
             int cellsize = 150;
             
@@ -19,7 +19,6 @@ namespace PRO1
             
             
             Window window = new Window("Grid"); // Creates a window
-            // window.SetDefaultSize(800, 600);
             window.DeleteEvent += (sender, args) => Application.Quit();
 
             // Create a gridget

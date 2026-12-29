@@ -22,6 +22,11 @@ namespace PRO1
             this.BackgroundColor = backgroundcolor;
             this.GridColor = gridcolor;
 
+            if(CellSize < 0)                                // input validation
+                throw new Exception("Cellsize negative");
+            if(Rows <0 || Columns < 0)
+                throw new Exception("Amount of rows or columns are negative");
+    
             this.Width = Columns*CellSize;
             this.Height = Rows*CellSize;
             SetSizeRequest(Width, Height);      // Requests widget size
@@ -47,8 +52,7 @@ namespace PRO1
             // Sets the line thickness
             cr.LineWidth = 1;
             
-            if(CellSize < 0)
-                throw new Exception("Cellsize negative");
+            
 
             for(int i = 0; i <= Height; i = i + CellSize)       //Draws the horizontal lines
             {
