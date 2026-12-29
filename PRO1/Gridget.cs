@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices.Java;
 using Cairo;
 using Gtk;
 
