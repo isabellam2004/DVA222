@@ -7,9 +7,9 @@ namespace PRO1
         public Client()
         {
             // Sets all variables to whatever
-            int rows = 5;
-            int columns = 10;
-            int cellsize = 10;
+            int rows = 2;
+            int columns = 3;
+            int cellsize = 150;
             
             Gdk.RGBA backgroundColor = new Gdk.RGBA();
             backgroundColor.Parse("grey");                  // Set background color
@@ -18,8 +18,8 @@ namespace PRO1
             gridColor.Parse("black");                       // Set grid color
             
             
-            Window window = new Window("GTK Test"); // Creates a window
-            window.SetDefaultSize(800, 600);
+            Window window = new Window("Grid"); // Creates a window
+            // window.SetDefaultSize(800, 600);
             window.DeleteEvent += (sender, args) => Application.Quit();
 
             // Create a gridget
